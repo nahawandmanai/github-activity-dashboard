@@ -1,0 +1,13 @@
+# Backend
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+*.iml
+.idea/
+
+# Local secrets
+.env
+*.local.yml
+
+# OS
+.DS_Store
+Thumbs.db

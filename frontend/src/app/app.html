@@ -1,0 +1,99 @@
+<header class="topbar">
+  <h1>GitHub Activity Dashboard</h1>
+  <form class="search" (submit)="search($event, usernameInput.value)">
+    <label for="username" class="visually-hidden">GitHub username</label>
+    <input #usernameInput id="username" name="username" type="text" placeholder="GitHub username"
+           autocomplete="off" [value]="username()" />
+    <button type="submit">Show</button>
+  </form>
+</header>
+
+<main>
+  @if (summary.isLoading()) {
+    <p class="status" role="status">Loading GitHub data…</p>
+  } @else if (errorMessage(); as message) {
+    <p class="status error" role="alert">{{ message }}</p>
+  } @else if (summary.value(); as data) {
+    <section class="profile">
+      @if (data.profile.avatarUrl) {
+        <img [src]="data.profile.avatarUrl" alt="" width="96" height="96" />
+      }
+      <div>
+        <h2>{{ data.profile.name || data.profile.login }}</h2>
+        <a [href]="data.profile.htmlUrl" target="_blank" rel="noopener">&#64;{{ data.profile.login }}</a>
+        @if (data.profile.bio) {
+          <p>{{ data.profile.bio }}</p>
+        }
+        @if (data.profile.location) {
+          <p class="muted">{{ data.profile.location }}</p>
+        }
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Statistics">
+      <div class="stat"><span class="value">{{ data.stats.mergedPullRequests }}</span><span>Merged PRs</span></div>
+      <div class="stat"><span class="value">{{ data.stats.externalContributions }}</span><span>Open source PRs</span></div>
+      <div class="stat"><span class="value">{{ data.stats.contributedRepositories }}</span><span>Projects contributed to</span></div>
+      <div class="stat"><span class="value">{{ data.stats.publicRepos }}</span><span>Public repos</span></div>
+      <div class="stat"><span class="value">{{ data.stats.followers }}</span><span>Followers</span></div>
+    </section>
+
+    <section class="card">
+      <h3>Open source contributions</h3>
+      @if (data.contributions.length) {
+        <table>
+          <thead>
+            <tr><th scope="col">Project</th><th scope="col">Pull request</th><th scope="col">Merged</th></tr>
+          </thead>
+          <tbody>
+            @for (contribution of data.contributions; track contribution.url) {
+              <tr>
+                <td><a [href]="contribution.repositoryUrl" target="_blank" rel="noopener">{{ contribution.repository }}</a></td>
+                <td><a [href]="contribution.url" target="_blank" rel="noopener">#{{ contribution.number }} {{ contribution.title }}</a></td>
+                <td class="nowrap">{{ contribution.mergedAt | date: 'mediumDate' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <p class="muted">No merged pull requests to other people's repositories yet.</p>
+      }
+    </section>
+
+    <div class="columns">
+      <section class="card">
+        <h3>Languages</h3>
+        @for (language of data.languages; track language.language) {
+          <div class="language">
+            <span>{{ language.language }}</span>
+            <span class="bar"><span [style.width]="languageWidth(language.repositories)"></span></span>
+            <span class="muted">{{ language.repositories }}</span>
+          </div>
+        } @empty {
+          <p class="muted">No languages detected.</p>
+        }
+      </section>
+
+      <section class="card">
+        <h3>Top repositories</h3>
+        <ul class="repos">
+          @for (repository of data.topRepositories; track repository.url) {
+            <li>
+              <a [href]="repository.url" target="_blank" rel="noopener">{{ repository.name }}</a>
+              @if (repository.description) {
+                <p>{{ repository.description }}</p>
+              }
+              <p class="muted">
+                {{ repository.language || 'n/a' }} · ★ {{ repository.stars }} · updated {{ repository.pushedAt | date: 'mediumDate' }}
+              </p>
+            </li>
+          } @empty {
+            <li class="muted">No public repositories.</li>
+          }
+        </ul>
+      </section>
+    </div>
+  }
+</main>
+
+<footer>Data from the GitHub REST API · cached for 10 minutes</footer>

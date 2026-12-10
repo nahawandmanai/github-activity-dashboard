@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: github-activity-dashboard
+  cache:
+    cache-names: summaries
+    caffeine:
+      spec: maximumSize=200,expireAfterWrite=10m
+
+server:
+  port: 8080
+
+github:
+  api-url: https://api.github.com
+  # Optional: a personal access token raises the limit from 60 to 5,000 requests per hour.
+  # No scopes are needed for public data. Never commit a real token.
+  token: ${GITHUB_TOKEN:}
+  default-username: ${GITHUB_USERNAME:nahawandmanai}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
