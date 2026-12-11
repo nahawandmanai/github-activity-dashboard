@@ -1,5 +1,11 @@
 # GitHub Activity Dashboard
 
+[![CI](https://github.com/nahawandmanai/github-activity-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/nahawandmanai/github-activity-dashboard/actions/workflows/ci.yml)
+![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2-6DB33F?logo=springboot&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+
 A full-stack integration with the **GitHub REST API**: a Spring Boot backend collects a developer's
 profile, repositories and merged open source pull requests, and an Angular dashboard displays them.
 
